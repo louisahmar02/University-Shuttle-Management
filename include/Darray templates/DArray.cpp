@@ -22,7 +22,7 @@ void DArray<T>::push_back(const T value){
         else
             cap *= 2;
         
-        int *temp = new int[cap];
+        T *temp = new T[cap];
         for (int i = 0; i < a_size; i++)
         {
             temp[i] = array[i];
@@ -47,12 +47,12 @@ DArray<T>& DArray<T>::operator=(const DArray<T>& rhs)
 {
     if (this != &rhs)
     {
-        int* temp;
+        T* temp;
 
         if (rhs.cap == 0)
             temp = nullptr;
         else
-            temp = new int[rhs.cap];
+            temp = new T[rhs.cap];
 
         for (int i = 0; i < rhs.a_size; i++)
         {
@@ -85,7 +85,7 @@ DArray<T>::DArray(const DArray<T>& rhs)
         array = nullptr;
     }
     else{
-        array = new int[cap];
+        array = new T[cap];
     }
     for (int i = 0; i < a_size; i++)
     {
@@ -119,3 +119,6 @@ template<typename T>
 T &DArray<T>::operator[](int index){
     return array[index];
 }
+
+#include "../Shuttle.h"
+template class DArray<Shuttle *>;

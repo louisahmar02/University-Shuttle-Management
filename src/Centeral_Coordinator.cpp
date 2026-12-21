@@ -2,6 +2,11 @@
 #include "../include/Central_Coordinator.h"
 Coordinator::Coordinator(){}
     void Coordinator::add_shuttle(Shuttle& obj){
+        for(int i = 0; i < fleet.size(); i++){
+            if(fleet[i]->get_Id() == obj.get_Id()){
+                return;
+            }
+        }
         fleet.push_back(&obj);
 
     }
@@ -21,8 +26,7 @@ Coordinator::Coordinator(){}
         if(!sobj.add_passenger()){
             return false;
         }
-        // sobj.add_passenger();
         pobj.record_ride(sobj);
-
+        return true;
 
     }
