@@ -3,14 +3,7 @@
 
     Shuttle::Shuttle(){}
 
-    Shuttle::Shuttle(String _id, int capacity) : id(_id){
-        cap = capacity;
-        Pcount = 0;
-    }
-
-    const String& Shuttle::get_Id(){
-        return id;
-    }
+    Shuttle::Shuttle(String _id, int capacity) : id(_id){}
 
     void Shuttle::set_id(String _id) {
         id = _id;
@@ -28,7 +21,7 @@
     }
 
     bool Shuttle::add_passenger(){
-        if(Pcount < cap){
+        if(cap < Pcount){
         Pcount = Pcount + 1;
         return true;
         }
